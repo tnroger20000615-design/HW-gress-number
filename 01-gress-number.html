@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>猜數字遊戲</title>
+        <style>
+            body {
+                text-align: center;
+                margin-top: 50px;
+            }
+            .game-container {
+                display: inline-block;
+                padding: 20px;
+                background: #930;
+                border-radius: 30px;
+                /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); */
+            }
+            .guessInput {
+                width: 150px;
+                padding: 10px;
+                font-size: 18px;
+                text-align: center;
+            }
+            .btn {
+                margin: 10px;
+                padding: 8px 16px;
+                font-size: 16px;
+                border: none;
+                border-radius: 8px;
+                background-color: #4caf50;
+                color: white;
+                cursor: pointer;
+            }
+            .btn:hover {
+                background-color: #45a049;
+            }
+            .answer {
+                margin-top: 15px;
+                font-size: 18px;
+                color: cornflowerblue;
+            }
+            .container {
+                margin-top: 20px;
+            }
+            .row.panel {
+                display: grid;
+                grid-template-columns: repeat(3, 60px);
+                gap: 10px;
+                justify-content: center;
+            }
+            .col {
+                background-color: #ddd;
+                border-radius: 8px;
+                padding: 15px 0;
+                font-size: 20px;
+                cursor: pointer;
+            }
+            .col:hover {
+                background-color: #bbb;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="game-container">
+            <input type="text" class="guessInput" placeholder="請輸入數字" />
+            <button class="btn guess-btn">猜！</button>
+            <button class="btn show-answer-btn">看答案</button>
+            <div class="answer"></div>
+
+            <div class="container">
+                <div class="row panel">
+                    <div class="col" data-num="1">一</div>
+                    <div class="col" data-num="2">二</div>
+                    <div class="col" data-num="3">三</div>
+                    <div class="col" data-num="4">四</div>
+                    <div class="col" data-num="5">五</div>
+                    <div class="col" data-num="6">六</div>
+                    <div class="col" data-num="7">七</div>
+                    <div class="col" data-num="8">八</div>
+                    <div class="col" data-num="9">九</div>
+                    <div class="col" data-num="0">零</div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            //輸入框
+            const guessInput = document.querySelector(".guessInput");
+            //猜的按鈕
+            const guessBtn = document.querySelector(".guess-btn");
+            const showAnswerBtn = document.querySelector(".show-answer-btn");
+            const answerDisplay = document.querySelector(".answer");
+            const numButtons = document.querySelectorAll(".col");
+
+            let answer = getRandomInt(1, 100);
+            let min = 1;
+            let max = 100;
+
+            console.log("答案是：", answer); // 開發用，可刪除
+
+            // 亂數產生函數
+            function getRandomInt(min, max) {
+                return Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+
+            // 猜按鈕事件
+            guessBtn.addEventListener("click", () => {
+                const guess = Number(guessInput.value);
+
+                if (isNaN(guess) || guess < min || guess > max) {
+                    answerDisplay.textContent = `請輸入 ${min}~${max} 之間的數字！`;
+                    return;
+                }
+
+                if (guess === answer) {
+                    answerDisplay.textContent = ` 恭喜答對！答案是 ${answer}!`;
+                } else if (guess < answer) {
+                    min = guess + 1;
+                    answerDisplay.textContent = `請猜 ${min}~${max} 之間的數字`;
+                } else {
+                    max = guess - 1;
+                    answerDisplay.textContent = `請猜 ${min}~${max} 之間的數字`;
+                }
+
+                guessInput.value = "";
+            });
+
+            // 看答案按鈕
+            showAnswerBtn.addEventListener("click", () => {
+                answerDisplay.textContent = ` 答案是：${answer}`;
+            });
+
+            // 點數字鍵
+            numButtons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    guessInput.value += btn.dataset.num;
+                });
+            });
+        </script>
+    </body>
+</html>
